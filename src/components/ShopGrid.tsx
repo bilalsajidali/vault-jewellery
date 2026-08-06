@@ -1,0 +1,53 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import ProductCard from "./ProductCard";
+import { filters, products, type Category } from "@/lib/products";
+
+type FilterId = "all" | Category;
+
+const VALID = new Set<string>(filters.map((f) => f.id));
+
+export default function ShopGrid() {
+  const [active, setActive] = useState<FilterId>("all");
+
+  // Footer deep-links land as ?filter=new. Read it after mount so the page
+  // stays a plain pre-rendered static file.
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("filter");
+    if (requested && VALID.has(requested)) setActive(requested as FilterId);
+  }, []);
+
+  const visible =
+    active === "all" ? products : products.filter((p) => p.categories.includes(active));
+
+  return (
+    <>
+      <div className="filters" role="group" aria-label="Filter rings">
+        {filters.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            data-active={active === f.id}
+            aria-pressed={active === f.id}
+            onClick={() => setActive(f.id)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <div style={{ marginTop: 50 }}>
+        {visible.length === 0 ? (
+          <p className="empty-state">Nothing in this cut yet — check back soon.</p>
+        ) : (
+          <div className="grid4">
+            {visible.map((product, i) => (
+              <ProductCard key={product.slug} product={product} priority={i < 4} />
+            ))}
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
