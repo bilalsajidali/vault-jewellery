@@ -14,21 +14,30 @@ export default function Accordion({
   const [open, setOpen] = useState<number | null>(defaultOpen);
 
   return (
-    <div className="accordion">
+    <div className="acc">
       {items.map((item, i) => {
         const isOpen = open === i;
+        const panelId = `acc-panel-${i}-${item.title.toLowerCase()}`;
         return (
           <div className="acc-item" key={item.title}>
             <button
               type="button"
               className="acc-head"
               aria-expanded={isOpen}
+              aria-controls={panelId}
               onClick={() => setOpen(isOpen ? null : i)}
             >
               {item.title}
-              <span aria-hidden="true">{isOpen ? "−" : "+"}</span>
+              <span className="acc-sign" aria-hidden="true" />
             </button>
-            {isOpen && <p className="acc-body">{item.body}</p>}
+
+            {/* Height animates via grid-template-rows, so the panel stays in
+                the DOM and screen readers keep the association. */}
+            <div className="acc-panel" id={panelId} data-open={isOpen} role="region">
+              <div>
+                <p className="acc-body">{item.body}</p>
+              </div>
+            </div>
           </div>
         );
       })}

@@ -4,54 +4,64 @@ import { site, waLink } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <>
-      <div className="facet-divider on-charcoal" aria-hidden="true" />
-      <footer className="footer">
-        <div className="wrap">
-          <div className="foot-grid">
-            <div className="foot-col brand">
-              <Logo />
-              <p>{site.tagline}</p>
-            </div>
-
-            <div className="foot-col">
-              <h4>Shop</h4>
-              <Link href="/shop">All Rings</Link>
-              <Link href="/shop?filter=new">New Arrivals</Link>
-              <Link href="/shop?filter=bestsellers">Bestsellers</Link>
-            </div>
-
-            <div className="foot-col">
-              <h4>Company</h4>
-              <Link href="/about">About</Link>
-              <Link href="/contact">Contact</Link>
-              <Link href="/size-guide">Size Guide</Link>
-            </div>
-
-            <div className="foot-col">
-              <h4>Follow</h4>
-              <a href={site.contact.instagramUrl} target="_blank" rel="noreferrer">
-                Instagram
-              </a>
-              <a
-                href={waLink("Hi Vault — I have a question.")}
-                target="_blank"
-                rel="noreferrer"
-              >
-                WhatsApp
-              </a>
-              <a href={`mailto:${site.contact.email}`}>Email</a>
-            </div>
+    <footer className="footer">
+      <div className="wrap-wide">
+        <div className="foot-grid">
+          <div className="foot-col">
+            <Logo />
+            <p className="prose" style={{ marginTop: 16, fontSize: 14 }}>
+              {site.tagline}
+            </p>
+            <span className="stamp" style={{ marginTop: 20 }}>
+              {site.hallmark}
+            </span>
           </div>
 
-          <div className="foot-bottom">
-            <span>
-              © {new Date().getFullYear()} {site.legalName}
+          <div className="foot-col">
+            <h4>The tray</h4>
+            <Link href="/shop">Everything</Link>
+            <Link href="/shop?filter=new">Off the bench</Link>
+            <Link href="/shop?filter=bestsellers">Most cut</Link>
+            <Link href="/shop?filter=plain-band">Plain bands</Link>
+          </div>
+
+          <div className="foot-col">
+            <h4>The bench</h4>
+            <Link href="/about">How it's made</Link>
+            <Link href="/size-guide">Sizing</Link>
+            <Link href="/contact">Contact</Link>
+          </div>
+
+          <div className="foot-col">
+            <h4>Find us</h4>
+            <a href={site.contact.instagramUrl} target="_blank" rel="noreferrer">
+              Instagram — @{site.contact.instagram}
+            </a>
+            <a
+              href={waLink("Hi Vault — I have a question.")}
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp — {site.contact.whatsappDisplay}
+            </a>
+            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+            <span className="stamp" style={{ marginTop: 16 }}>
+              {site.contact.street} · {site.contact.hours}
             </span>
-            <span>925 Sterling — Lahore, Pakistan</span>
           </div>
         </div>
-      </footer>
-    </>
+
+        <div className="foot-bottom">
+          <span className="stamp">
+            © {new Date().getFullYear()} {site.legalName}
+          </span>
+          <span className="stamp">925 sterling · Cut in Lahore</span>
+        </div>
+
+        <div className="foot-mark" aria-hidden="true">
+          {site.name}
+        </div>
+      </div>
+    </footer>
   );
 }

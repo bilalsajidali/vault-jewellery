@@ -23,31 +23,39 @@ export default function ShopGrid() {
 
   return (
     <>
-      <div className="filters" role="group" aria-label="Filter rings">
-        {filters.map((f) => (
-          <button
-            key={f.id}
-            type="button"
-            data-active={active === f.id}
-            aria-pressed={active === f.id}
-            onClick={() => setActive(f.id)}
-          >
-            {f.label}
-          </button>
-        ))}
+      <div className="shop-bar">
+        <div className="filters" role="group" aria-label="Filter the catalogue">
+          {filters.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              data-active={active === f.id}
+              aria-pressed={active === f.id}
+              onClick={() => setActive(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <span className="stamp stamp-ink">
+          {visible.length} {visible.length === 1 ? "piece" : "pieces"} on the tray
+        </span>
       </div>
 
-      <div style={{ marginTop: 50 }}>
-        {visible.length === 0 ? (
-          <p className="empty-state">Nothing in this cut yet — check back soon.</p>
-        ) : (
-          <div className="grid4">
-            {visible.map((product, i) => (
-              <ProductCard key={product.slug} product={product} priority={i < 4} />
-            ))}
-          </div>
-        )}
-      </div>
+      {visible.length === 0 ? (
+        <p className="empty">Nothing cut to this profile yet. Check back next week.</p>
+      ) : (
+        <div className="pgrid" key={active}>
+          {visible.map((product, i) => (
+            <ProductCard
+              key={product.slug}
+              product={product}
+              index={i}
+              priority={i < 4}
+            />
+          ))}
+        </div>
+      )}
     </>
   );
 }

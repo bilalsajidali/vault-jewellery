@@ -28,22 +28,21 @@ export default function BagDrawer() {
 
   const orderMessage = [
     "Hi Vault — I'd like to order:",
-    ...items.map((i) => `• ${i.name} (size ${i.size}) × ${i.qty} — ${formatPrice(i.price * i.qty)}`),
+    ...items.map(
+      (i) => `• ${i.name} (size ${i.size}) × ${i.qty} — ${formatPrice(i.price * i.qty)}`,
+    ),
     `Total: ${formatPrice(total)}`,
   ].join("\n");
 
   return (
     <>
-      <div className="drawer-backdrop" onClick={close} aria-hidden="true" />
-      <aside
-        className="drawer"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Your bag"
-      >
+      <div className="scrim" onClick={close} aria-hidden="true" />
+      <aside className="drawer" role="dialog" aria-modal="true" aria-label="Your bag">
         <div className="drawer-head">
-          <h2>Your Bag</h2>
-          <button type="button" className="bag-remove" onClick={close}>
+          <h2 className="d3" style={{ fontSize: 17, letterSpacing: "0.1em" }}>
+            Your bag
+          </h2>
+          <button type="button" className="bag-drop" onClick={close}>
             Close
           </button>
         </div>
@@ -51,29 +50,28 @@ export default function BagDrawer() {
         <div className="drawer-body">
           {items.length === 0 ? (
             <p className="drawer-empty">
-              Your bag is empty.{" "}
-              <Link href="/shop" onClick={close} style={{ textDecoration: "underline" }}>
-                Browse the collection
+              Nothing here yet.{" "}
+              <Link href="/shop" onClick={close} className="tlink">
+                Open the tray
               </Link>
-              .
             </p>
           ) : (
             items.map((item) => (
               <div className="bag-item" key={item.id}>
                 <Link href={`/shop/${item.slug}`} onClick={close} className="bag-thumb">
-                  <Image src={item.image} alt={item.name} width={64} height={80} />
+                  <Image src={item.image} alt={item.name} width={124} height={156} />
                 </Link>
 
                 <div>
-                  <h3>{item.name}</h3>
-                  <div className="bag-meta">
-                    Size {item.size} — {formatPrice(item.price)}
-                  </div>
+                  <h3 className="bag-name">{item.name}</h3>
+                  <span className="stamp" style={{ marginTop: 6 }}>
+                    Size {item.size} · {formatPrice(item.price)}
+                  </span>
                   <div className="qty">
                     <button
                       type="button"
                       onClick={() => setQty(item.id, item.qty - 1)}
-                      aria-label={`Decrease quantity of ${item.name}`}
+                      aria-label={`One fewer ${item.name}`}
                     >
                       −
                     </button>
@@ -81,7 +79,7 @@ export default function BagDrawer() {
                     <button
                       type="button"
                       onClick={() => setQty(item.id, item.qty + 1)}
-                      aria-label={`Increase quantity of ${item.name}`}
+                      aria-label={`One more ${item.name}`}
                     >
                       +
                     </button>
@@ -90,7 +88,7 @@ export default function BagDrawer() {
 
                 <button
                   type="button"
-                  className="bag-remove"
+                  className="bag-drop"
                   onClick={() => remove(item.id)}
                 >
                   Remove
@@ -107,7 +105,7 @@ export default function BagDrawer() {
               <span>{formatPrice(total)}</span>
             </div>
             <a
-              className="btn dark solid"
+              className="btn btn-solid"
               href={waLink(orderMessage)}
               target="_blank"
               rel="noreferrer"
@@ -115,7 +113,7 @@ export default function BagDrawer() {
               Confirm on WhatsApp
             </a>
             <p className="fine">
-              We confirm sizing and payment over WhatsApp — nothing is charged here.
+              Sizing and payment are settled over WhatsApp. Nothing is charged here.
             </p>
           </div>
         )}

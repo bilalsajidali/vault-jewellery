@@ -13,12 +13,7 @@ export default function ContactForm() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  const body = [
-    `Name: ${name || "—"}`,
-    `Email: ${email || "—"}`,
-    "",
-    message,
-  ].join("\n");
+  const body = [`Name: ${name || "—"}`, `Email: ${email || "—"}`, "", message].join("\n");
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -30,13 +25,13 @@ export default function ContactForm() {
   )}&body=${encodeURIComponent(body)}`;
 
   return (
-    <form className="form" onSubmit={onSubmit}>
+    <form onSubmit={onSubmit}>
       <div className="field">
         <label htmlFor="cf-name">Name</label>
         <input
           id="cf-name"
           type="text"
-          placeholder="Your name"
+          placeholder="Who are we writing back to?"
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
@@ -58,25 +53,25 @@ export default function ContactForm() {
         <label htmlFor="cf-message">Message</label>
         <textarea
           id="cf-message"
-          placeholder="Tell us what you're looking for"
+          placeholder="A cut you want, a size you're unsure of, a repair — anything."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           required
         />
       </div>
 
-      <div className="cta-row">
-        <button type="submit" className="btn dark solid">
+      <div className="btn-row">
+        <button type="submit" className="btn btn-ink btn-solid">
           Send on WhatsApp
         </button>
-        <a className="btn dark" href={mailto}>
-          Send by Email
+        <a className="btn btn-ink" href={mailto}>
+          Send by email
         </a>
       </div>
 
-      <p className="form-note">
-        Your message opens in WhatsApp or your mail app so you can send it directly — we
-        don&apos;t collect anything on this page.
+      <p className="prose prose-ink" style={{ marginTop: 18, fontSize: 13 }}>
+        Sending opens WhatsApp or your mail app with the message already written. This
+        page stores nothing.
       </p>
     </form>
   );

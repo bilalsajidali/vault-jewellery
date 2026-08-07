@@ -17,10 +17,20 @@ export default function Nav() {
   const { count, open } = useBag();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Close the mobile menu whenever the route changes.
+  // Close the sheet whenever the route changes.
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  // Lock the page behind the open sheet.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [menuOpen]);
 
   return (
     <nav className="nav">
@@ -39,31 +49,39 @@ export default function Nav() {
           ))}
         </div>
 
-        <div className="nav-icons">
-          <button type="button" onClick={open}>
-            Bag ({count})
+        <div className="nav-right">
+          <button type="button" className="bag-btn" onClick={open}>
+            Bag
+            <span className="bag-count" data-filled={count > 0}>
+              {count}
+            </span>
           </button>
+
           <button
             type="button"
             className="nav-toggle"
             aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
+            aria-controls="nav-sheet"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((v) => !v)}
           >
-            {menuOpen ? "Close" : "Menu"}
+            <span />
+            <span />
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div className="mobile-menu" id="mobile-menu">
-          {site.nav.map((item) => (
+        <div className="sheet" id="nav-sheet">
+          {site.nav.map((item, i) => (
             <Link
               key={item.href}
               href={item.href}
               data-active={isActive(pathname, item.href)}
+              style={{ "--d": `${i * 55}ms` } as React.CSSProperties}
             >
               {item.label}
+              <span className="idx">{String(i + 1).padStart(2, "0")}</span>
             </Link>
           ))}
         </div>

@@ -11,11 +11,21 @@ export default function AddToBag({ product }: { product: Product }) {
 
   return (
     <>
-      <div className="size-select">
-        <div className="label" id={`size-label-${product.slug}`}>
-          Ring Size (US)
+      <div className="gauge">
+        <div className="gauge-row">
+          <span className="stamp stamp-ink" id={`size-label-${product.slug}`}>
+            Ring size, US
+          </span>
+          <Link className="tlink" href="/size-guide">
+            How to measure
+          </Link>
         </div>
-        <div className="sizes" role="group" aria-labelledby={`size-label-${product.slug}`}>
+
+        <div
+          className="gauge-ticks"
+          role="group"
+          aria-labelledby={`size-label-${product.slug}`}
+        >
           {product.sizes.map((s) => (
             <button
               key={s}
@@ -30,10 +40,10 @@ export default function AddToBag({ product }: { product: Product }) {
         </div>
       </div>
 
-      <div className="p-cta">
+      <div className="btn-row" style={{ margin: "30px 0 40px" }}>
         <button
           type="button"
-          className="btn dark solid"
+          className="btn btn-ink btn-solid"
           onClick={() =>
             add({
               slug: product.slug,
@@ -44,11 +54,8 @@ export default function AddToBag({ product }: { product: Product }) {
             })
           }
         >
-          Add to Bag
+          Add to bag — size {size}
         </button>
-        <Link className="btn dark" href="/size-guide">
-          Size Guide
-        </Link>
       </div>
     </>
   );

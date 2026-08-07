@@ -6,7 +6,7 @@ import AddToBag from "@/components/AddToBag";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 import { getProduct, products, relatedProducts } from "@/lib/products";
-import { formatPrice } from "@/lib/site";
+import { formatPrice, site } from "@/lib/site";
 
 type Params = { slug: string };
 
@@ -44,44 +44,90 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   return (
     <>
-      <section className="page-section">
-        <div className="wrap">
-          <div className="breadcrumb">
-            <Link href="/shop">Shop</Link> / {product.name}
-          </div>
+      <section className="mast dark">
+        <div className="wrap-wide mast-inner">
+          <nav className="crumb" aria-label="Breadcrumb">
+            <Link href="/shop">The tray</Link>
+            <span aria-hidden="true">/</span>
+            <span>{product.name}</span>
+          </nav>
 
-          <div className="product-grid">
+          <h1 className="d2 raked">{product.name}</h1>
+
+          <div style={{ display: "flex", gap: 26, flexWrap: "wrap" }}>
+            <span className="stamp stamp-straw">{formatPrice(product.price)}</span>
+            <span className="stamp">{product.spec.cut}</span>
+            <span className="stamp">{site.hallmark}</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="light block">
+        <div className="wrap-wide">
+          <div className="detail">
             <ProductGallery images={product.images} alt={product.alt} />
 
-            <div className="p-info">
-              <span className="eyebrow dark">925 Sterling Silver</span>
-              <h1>{product.name}</h1>
-              <div className="p-price">{formatPrice(product.price)}</div>
-              <p className="p-desc">{product.description}</p>
+            <div>
+              <p className="lede lede-ink">{product.description}</p>
 
-              <AddToBag product={product} />
+              <div style={{ marginTop: 34 }}>
+                <AddToBag product={product} />
+              </div>
 
-              <Accordion
-                items={[
-                  { title: "Details", body: product.details },
-                  { title: "Care", body: product.care },
-                  { title: "Shipping", body: product.shipping },
-                ]}
-              />
+              <span className="stamp stamp-ink" style={{ marginBottom: 12 }}>
+                Bench card
+              </span>
+              <dl className="spec">
+                <div className="spec-row">
+                  <dt>Cut</dt>
+                  <dd>{product.spec.cut}</dd>
+                </div>
+                <div className="spec-row">
+                  <dt>Finish</dt>
+                  <dd>{product.spec.finish}</dd>
+                </div>
+                <div className="spec-row">
+                  <dt>Stone</dt>
+                  <dd>{product.spec.stone}</dd>
+                </div>
+                <div className="spec-row">
+                  <dt>Weight</dt>
+                  <dd>{product.spec.grams} g at size 8</dd>
+                </div>
+                <div className="spec-row">
+                  <dt>Metal</dt>
+                  <dd>925 sterling silver, solid — no plate, no fill</dd>
+                </div>
+              </dl>
+
+              <div style={{ marginTop: 40 }}>
+                <Accordion
+                  items={[
+                    { title: "On the bench", body: product.details },
+                    { title: "Looking after it", body: product.care },
+                    { title: "Making and delivery", body: product.shipping },
+                  ]}
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section-light featured" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="section-head">
-            <h2>More Cuts</h2>
-            <Link href="/shop">View All</Link>
+      <section className="light" style={{ paddingBottom: "clamp(72px, 10vw, 132px)" }}>
+        <div className="wrap-wide">
+          <div className="head head-ink">
+            <div className="head-title">
+              <span className="stamp stamp-ink stamp-tick">Also on the tray</span>
+            </div>
+            <Link className="tlink" href="/shop">
+              See all {products.length}
+            </Link>
           </div>
-          <div className="grid4">
-            {related.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+
+          <div className="pgrid">
+            {related.map((p, i) => (
+              <ProductCard key={p.slug} product={p} index={i} />
             ))}
           </div>
         </div>
